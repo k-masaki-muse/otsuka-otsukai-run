@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大塚おつかいラン</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: linear-gradient(180deg, #fdf6e9, #f3e3c3);
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+    color: #43302a; padding: 16px;
+  }
+  main { width: min(960px, 100%); }
+  h1 { font-size: clamp(22px, 4vw, 34px); margin: 0 0 4px; letter-spacing: .04em; }
+  .sub { margin: 0 0 12px; color: #7a5c4e; font-size: 14px; }
+  .stage { position: relative; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 18px 44px rgba(90, 55, 25, .28); background: #bfe3f2; }
+  canvas { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .hud {
+    position: absolute; top: 10px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; gap: 8px;
+    font-weight: 700; font-size: clamp(13px, 2.4vw, 18px);
+    text-shadow: 0 1px 0 rgba(255,255,255,.75); pointer-events: none;
+  }
+  .overlay {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background: rgba(255, 248, 235, .72); backdrop-filter: blur(2px);
+    text-align: center; padding: 16px;
+  }
+  .overlay[hidden] { display: none; }
+  .panel { max-width: 560px; }
+  .trio { display: flex; justify-content: center; align-items: flex-end; gap: 6px; }
+  .trio img { height: clamp(84px, 18vw, 150px); width: auto; }
+  .panel h2 { margin: 8px 0 4px; font-size: clamp(24px, 5vw, 40px); }
+  .panel p { margin: 6px 0 14px; line-height: 1.7; font-size: clamp(13px, 2.6vw, 16px); }
+  button {
+    font: inherit; font-weight: 700; cursor: pointer; min-height: 44px;
+    border: 0; border-radius: 999px; padding: 10px 26px;
+    background: #e4572e; color: #fff; box-shadow: 0 5px 0 #b23c1c;
+  }
+  button:active { transform: translateY(3px); box-shadow: 0 2px 0 #b23c1c; }
+  .controls { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .controls button { background: #fff; color: #43302a; box-shadow: 0 4px 0 #d8c3a5; }
+  .hint { color: #7a5c4e; font-size: 13px; margin-top: 10px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>大塚おつかいラン</h1>
+  <p class="sub">芽ネコと一緒に、商店街を走って本を集めよう。</p>
+  <div class="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+    <div class="hud">
+      <span id="score">スコア 0</span>
+      <span id="books">本 0 冊</span>
+      <span id="hearts">♥♥♥</span>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="panel">
+        <div class="trio">
+          <img src="__OWL__" alt="フクロウの図書館員">
+          <img src="__CAT__" alt="芽の生えたネコ">
+          <img src="__TANUKI__" alt="タヌキの車掌">
+        </div>
+        <h2 id="overlayTitle">大塚おつかいラン</h2>
+        <p id="overlayText">スペースキー、クリック、タップでジャンプ。空中でもう一度押すと二段ジャンプできます。木箱と水たまりを避けて、本を集めてください。</p>
+        <button id="startButton" type="button">スタート</button>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="pauseButton" type="button">一時停止</button>
+    <button id="muteButton" type="button">音を消す</button>
+  </div>
+  <p class="hint">操作: スペース / ↑ / クリック / タップでジャンプ (二段ジャンプ可)、P で一時停止。</p>
+</main>
+<audio id="bgm" src="__BGM__" loop preload="auto"></audio>
+<script>
+window.__SPRITES__ = { cat: "__CAT__", owl: "__OWL__", tanuki: "__TANUKI__" };
+__SCRIPT__
+</script>
+</body>
+</html>

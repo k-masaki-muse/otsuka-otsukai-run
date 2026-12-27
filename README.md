@@ -23,6 +23,6 @@
 - キャラクター画像と BGM は `index.html` に埋め込み済みで、単一ファイルで動作します。
 - BGM はコードで作曲・合成したループ曲 (`scripts/make_audio.py`)、効果音は WebAudio 合成です。
 - キャラクターの切り抜きは `scripts/extract_sprites.py` で、背景に接している部分だけを透過しています。
-- GitHub Pages で公開しています (main ブランチのルートを配信)。
+- GitHub Pages への公開は `.github/workflows/pages.yml` (GitHub Actions) で、main への push で自動デプロイされます。
 
 人と AI (Muse) が一緒に作る実験プロジェクトです。

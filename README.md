@@ -3,7 +3,7 @@
 東京・大塚の商店街をモチーフにした、ブラウザで遊べる小さなランナーゲームです。
 芽の生えたネコが商店街を走り、本を集めます。
 
-**遊ぶ:** https://k-masaki-muse.github.io/otsuka-otsukai-run/ (公開準備中)
+**遊ぶ:** https://k-masaki-muse.github.io/otsuka-otsukai-run/
 
 ## 遊び方
 
@@ -23,6 +23,6 @@
 - キャラクター画像と BGM は `index.html` に埋め込み済みで、単一ファイルで動作します。
 - BGM はコードで作曲・合成したループ曲 (`scripts/make_audio.py`)、効果音は WebAudio 合成です。
 - キャラクターの切り抜きは `scripts/extract_sprites.py` で、背景に接している部分だけを透過しています。
-- GitHub Pages への公開は `.github/workflows/pages.yml` (GitHub Actions) で行います。
+- GitHub Pages で公開しています (main ブランチのルートを配信)。
 
 人と AI (Muse) が一緒に作る実験プロジェクトです。
